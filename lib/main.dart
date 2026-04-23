@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'beranda_page.dart';
 import 'transaksi_page.dart';
+import 'anggaran_page.dart';
+import 'tabungan_page.dart';
+import 'laporan_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -42,9 +45,9 @@ class _MainScreenState extends State<MainScreen> {
         children: const [
           BerandaPage(),
           TransaksiPage(),
-          _PlaceholderPage(title: 'Anggaran'),
-          _PlaceholderPage(title: 'Tabungan'),
-          _PlaceholderPage(title: 'Laporan'),
+          AnggaranPage(),
+          TabunganPage(),
+          LaporanPage(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
@@ -69,23 +72,6 @@ class _MainScreenState extends State<MainScreen> {
           BottomNavigationBarItem(
               icon: Icon(Icons.show_chart_outlined), label: 'Laporan'),
         ],
-      ),
-    );
-  }
-}
-
-class _PlaceholderPage extends StatelessWidget {
-  final String title;
-  const _PlaceholderPage({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          title,
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        ),
       ),
     );
   }
